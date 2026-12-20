@@ -3,7 +3,8 @@ import { protect } from "../middleware/auth.middleware.js";
 import { 
     startInterview,
     submitInterview,
-    getInterviewHistory
+    getInterviewHistory, 
+    startResumeInterview
 } from "../controllers/interviewSession.controller.js";
 
 const router = express.Router();
@@ -27,6 +28,12 @@ router.get(
   "/history",
   protect,
   getInterviewHistory
+);
+
+router.post(
+  "/resume/start",
+  protect,
+  startResumeInterview
 );
 
 export default router;
